@@ -616,13 +616,18 @@ html[lang="te"] {
   --font-body: "IBM Plex Sans", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", "Noto Sans Telugu", ui-monospace, monospace;
 }
+html[lang="ta"] {
+  --font-display: "Bricolage Grotesque", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Tamil", ui-monospace, monospace;
+}
 html[lang="hi"] {
   --font-display: "Bricolage Grotesque", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", "Noto Sans Devanagari", ui-monospace, monospace;
 }
-html:is([lang="te"], [lang="hi"]) :is(h1, h2, h3, h4, .chapter, .statement-text, .feature-lede, .lead) { line-height: 1.4; letter-spacing: 0; }
-html:is([lang="te"], [lang="hi"]) :is(.label, .pkick, .readout-title, .where, .eyebrow) { letter-spacing: 0; text-transform: none; }
+html:is([lang="te"], [lang="ta"], [lang="hi"]) :is(h1, h2, h3, h4, .chapter, .statement-text, .feature-lede, .lead) { line-height: 1.4; letter-spacing: 0; }
+html:is([lang="te"], [lang="ta"], [lang="hi"]) :is(.label, .pkick, .readout-title, .where, .eyebrow) { letter-spacing: 0; text-transform: none; }
 .menu-tools { display: flex; align-items: center; gap: 0.5rem; }
 .lang-pick { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 0.15rem 0 0.5rem; color: var(--muted); transition: border-color 0.2s, color 0.2s; }
 .lang-pick:hover, .lang-pick:focus-within { border-color: var(--muted); color: var(--ink); }
@@ -667,7 +672,7 @@ html.voice-on .v-unit { cursor: pointer; }
 </style>
 <script>
 (function () {
-  var L = { en: 1, te: 1, hi: 1, es: 1, fr: 1, de: 1 }, lang = null, d = document.documentElement;
+  var L = { en: 1, te: 1, ta: 1, hi: 1, es: 1, fr: 1, de: 1 }, lang = null, d = document.documentElement;
   try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
   if (!L[lang]) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
   if (!L[lang]) lang = 'en';
@@ -675,10 +680,10 @@ html.voice-on .v-unit { cursor: pointer; }
   d.lang = lang;
   if (lang === 'en') return;
   d.classList.add('i18n-wait');
-  if (lang === 'te' || lang === 'hi') {
+  if (lang === 'te' || lang === 'hi' || lang === 'ta') {
     var f = document.createElement('link');
     f.rel = 'stylesheet';
-    f.href = 'https://fonts.googleapis.com/css2?family=' + (lang === 'te' ? 'Noto+Sans+Telugu' : 'Noto+Sans+Devanagari') + ':wght@400;500;600;700&display=swap';
+    f.href = 'https://fonts.googleapis.com/css2?family=' + ({ te: 'Noto+Sans+Telugu', ta: 'Noto+Sans+Tamil', hi: 'Noto+Sans+Devanagari' })[lang] + ':wght@400;500;600;700&display=swap';
     document.head.appendChild(f);
   }
   var s = document.createElement('script');
@@ -715,6 +720,7 @@ html.voice-on .v-unit { cursor: pointer; }
       <label class="lang-pick" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><select id="lang-select" aria-label="Language" data-no-i18n>
         <option value="en">English</option>
         <option value="te">తెలుగు</option>
+        <option value="ta">தமிழ்</option>
         <option value="hi">हिन्दी</option>
         <option value="es">Español</option>
         <option value="fr">Français</option>
@@ -1903,7 +1909,7 @@ window.__boot = function () {
   var MISS = { id: 'miss', title: 'Contact', href: '#contact', a: "I don't have a note on that. Try asking about his AI projects, frontend work, research, internships or when he can start, or email him at " + EMAIL + "." };
   var STOP = {};
   ('a an the is are was were be been being of to in on for with and or but at by from as it its this that these those what whats which who whom how does do did done has have had can could would should will his him he tarun taruns me my i you your tell about any some show please kind there their they them so if than then also more most much many just get got into out up work know familiar good where').split(' ').forEach(function (s) { STOP[s] = 1; });
-  ('de la el en y que los las del un una por con para es su sus lo se qué cómo cuál le les et des du qui est il pour sur avec son ses quel quelle comment है के की का में और से को ने क्या कैसे यह उनके ఏమి ఎలా అతను అతని మరియు ఈ ఏ der die das und ist er hat was wie wer seine sein ein eine mit für von zu im').split(' ').forEach(function (w) { STOP[w] = 1; });
+  ('de la el en y que los las del un una por con para es su sus lo se qué cómo cuál le les et des du qui est il pour sur avec son ses quel quelle comment है के की का में और से को ने क्या कैसे यह उनके ఏమి ఎలా అతను అతని మరియు ఈ ఏ என்ன எப்படி அவர் அவரது மற்றும் இந்த der die das und ist er hat was wie wer seine sein ein eine mit für von zu im').split(' ').forEach(function (w) { STOP[w] = 1; });
   var GENERIC = { experience: 1, project: 1, build: 1, skill: 1, use: 1, done: 1, ai: 1, tool: 1 };
   var SYN = { genai: 'ai', gpt: 'llm', chatgpt: 'llm', openai: 'llm', anthropic: 'claude', agentic: 'agent', reactjs: 'react', js: 'javascript', ts: 'typescript', fe: 'frontend', ux: 'frontend', ui: 'frontend', cv: 'resume', built: 'build', made: 'build', grades: 'gpa', intern: 'internship', interned: 'internship', certs: 'certification', cert: 'certification', ml: 'machine', hiring: 'hire', hired: 'hire' };
   function stem(w) {
@@ -1920,7 +1926,7 @@ window.__boot = function () {
       .replace(/text[\s-]?to[\s-]?sql/g, 'texttosql').replace(/max[\s-]?flow/g, 'maxflow')
       .replace(/c\+\+/g, 'cpp').replace(/next[\s-]hub/g, 'nexthub').replace(/'s\b/g, '');
     var out = [];
-    s.split(/[^a-z0-9\u00c0-\u024f\u0900-\u097f\u0c00-\u0c7f]+/).forEach(function (raw) {
+    s.split(/[^a-z0-9\u00c0-\u024f\u0900-\u097f\u0b80-\u0bff\u0c00-\u0c7f]+/).forEach(function (raw) {
       if (!raw || STOP[raw]) return;
       if (/[\u0900-\u0c7f]/.test(raw)) { out.push(raw.length > 6 ? raw.slice(0, 6) : raw); return; }
       var wd = stem(SYN[raw] || raw);
@@ -1963,7 +1969,7 @@ window.__boot = function () {
   function search(q) {
     var raw = q.toLowerCase().trim();
     if (/^(hi|hello|hey|yo|hiya|thanks|thank you|ty)\b[\s!.?]*$/.test(raw)) return [HELLO];
-    if (/^(hallo|guten tag|hola|bonjour|salut|namaste|नमस्ते|हैलो|నమస్తే|నమస్కారం|హలో)[\s!.?।]*$/.test(raw)) return [HELLO];
+    if (/^(hallo|guten tag|hola|bonjour|salut|namaste|नमस्ते|हैलो|నమస్తే|నమస్కారం|హలో|வணக்கம்)[\s!.?।]*$/.test(raw)) return [HELLO];
     if (/\b(how (do|does|did) (you|this)|who (are|built|made) you|are you (an? )?(ai|bot|llm|claude|chatgpt|gpt))\b|\b(this|the) (assistant|bot|chat)\b/.test(raw)) return [META];
     var scored = scoreNotes(q);
     if (!scored.length || scored[0].s < 1.2) return [MISS];
@@ -2119,7 +2125,7 @@ window.__boot = function () {
     speakBtn.hidden = false;
     if (SR) {
       rec = new SR();
-      rec.lang = ({ en: 'en-US', te: 'te-IN', hi: 'hi-IN', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' })[window.SITE_LANG] || 'en-US'; rec.interimResults = true; rec.continuous = false;
+      rec.lang = ({ en: 'en-US', te: 'te-IN', hi: 'hi-IN', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ta: 'ta-IN' })[window.SITE_LANG] || 'en-US'; rec.interimResults = true; rec.continuous = false;
       rec.onresult = function (ev) {
         var t = '';
         for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
